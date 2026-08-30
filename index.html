@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Berhitung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFDF4;
+    --grid:#D9E6F2;
+    --ink:#1B3A5C;
+    --ink-soft:#5B7793;
+    --benar:#1F9254;
+    --benar-bg:#E4F6EA;
+    --salah:#D9482F;
+    --salah-bg:#FCEAE6;
+    --stabilo:#FFD84D;
+    --k1:#E8734A;
+    --k2:#4A9BE8;
+    --k3:#8B5FBF;
+    --k4:#2FA88B;
+    --kartu:#FFFFFF;
+    --garis:#C8D8E8;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:26px 26px;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:16px 14px 32px;
+  }
+
+  .app{width:100%;max-width:460px;display:flex;flex-direction:column;gap:18px}
+
+  h1,h2,h3,.angka{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.15}
+
+  .kepala{text-align:center;padding-top:8px}
+  .kepala h1{font-size:27px;font-weight:800;letter-spacing:-0.4px}
+  .kepala h1 mark{background:linear-gradient(transparent 58%, var(--stabilo) 58%);color:inherit;padding:0 3px}
+  .kepala p{font-size:14px;color:var(--ink-soft);margin-top:4px}
+
+  .kartu{
+    background:var(--kartu);
+    border:2px solid var(--ink);
+    border-radius:16px;
+    box-shadow:4px 4px 0 var(--garis);
+    padding:20px 18px;
+  }
+
+  .label{
+    font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;
+    text-transform:uppercase;letter-spacing:1.2px;color:var(--ink-soft);
+    margin-bottom:10px;display:block;
+  }
+
+  .grup-list{display:flex;flex-direction:column;gap:10px}
+
+  .grup{
+    display:flex;align-items:center;gap:14px;width:100%;
+    background:var(--kartu);border:2px solid var(--ink);border-radius:14px;
+    padding:13px 14px;cursor:pointer;text-align:left;
+    box-shadow:3px 3px 0 var(--garis);
+    transition:transform .12s ease, box-shadow .12s ease;
+    font-family:inherit;color:inherit;
+  }
+  .grup:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--garis)}
+  .grup:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--garis)}
+  .grup[aria-pressed="true"]{background:var(--benar-bg);border-color:var(--benar);box-shadow:3px 3px 0 var(--benar)}
+  .grup:focus-visible{outline:3px solid var(--k2);outline-offset:2px}
+
+  .lencana{
+    flex:0 0 46px;height:46px;border-radius:12px;
+    display:grid;place-items:center;
+    font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;color:#fff;
+  }
+  .grup-teks strong{display:block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px}
+  .grup-teks span{font-size:13px;color:var(--ink-soft)}
+
+  .segmen{display:flex;gap:8px;flex-wrap:wrap}
+  .segmen button{
+    flex:1;min-width:74px;padding:11px 6px;border:2px solid var(--ink);border-radius:12px;
+    background:var(--kartu);font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;
+    color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--garis);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .segmen button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--garis)}
+  .segmen button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--garis)}
+  .segmen button:focus-visible{outline:3px solid var(--k2);outline-offset:2px}
+
+  .mulai{
+    width:100%;padding:17px;border:2px solid var(--ink);border-radius:15px;
+    background:var(--stabilo);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;
+    color:var(--ink);cursor:pointer;box-shadow:5px 5px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .mulai:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+  .mulai:disabled{opacity:.45;cursor:not-allowed}
+  .mulai:focus-visible{outline:3px solid var(--k2);outline-offset:3px}
+
+  .status{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .status .keluar{
+    background:none;border:none;font-family:inherit;font-size:14px;font-weight:700;
+    color:var(--ink-soft);cursor:pointer;padding:6px 2px;
+  }
+  .status .keluar:hover{color:var(--ink)}
+  .beruntun{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px}
+
+  .bar{height:9px;background:var(--garis);border-radius:99px;overflow:hidden;border:1px solid var(--ink)}
+  .bar i{display:block;height:100%;background:var(--stabilo);width:0;transition:width .3s ease}
+
+  .soal{text-align:center;padding:26px 16px}
+  .soal .angka{font-size:58px;font-weight:800;letter-spacing:-1px}
+  .soal .tanya{font-size:14px;color:var(--ink-soft);margin-top:8px;font-weight:600}
+
+  /* papan emoji */
+  .papan{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+  .rombong{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:5px;
+    max-width:160px;
+  }
+  .rombong span{font-size:30px;line-height:1.05}
+  .rombong span.hilang{opacity:.28;position:relative}
+  .rombong span.hilang::after{
+    content:"";position:absolute;left:-2px;right:-2px;top:52%;height:3px;
+    background:var(--salah);border-radius:2px;transform:rotate(-12deg);
+  }
+  .operator{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:40px;color:var(--ink-soft)}
+  .kotak-emoji{
+    border:2px dashed var(--garis);border-radius:14px;padding:10px 8px;min-width:78px;
+  }
+
+  .jawaban{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .opsi{
+    padding:20px;border:2px solid var(--ink);border-radius:15px;background:var(--kartu);
+    font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;color:var(--ink);
+    cursor:pointer;box-shadow:4px 4px 0 var(--garis);
+    transition:transform .1s ease, box-shadow .1s ease, background .15s ease, border-color .15s ease;
+  }
+  .opsi:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--garis)}
+  .opsi:focus-visible{outline:3px solid var(--k2);outline-offset:2px}
+  .opsi.benar{background:var(--benar-bg);border-color:var(--benar);color:var(--benar);box-shadow:4px 4px 0 var(--benar)}
+  .opsi.salah{background:var(--salah-bg);border-color:var(--salah);color:var(--salah);box-shadow:4px 4px 0 var(--salah)}
+  .opsi:disabled{cursor:default}
+
+  .kabar{
+    text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;
+    min-height:26px;
+  }
+  .kabar.ok{color:var(--benar)}
+  .kabar.no{color:var(--salah)}
+
+  .skor-besar{text-align:center;padding:6px 0 14px}
+  .skor-besar .angka{font-size:52px;font-weight:800}
+  .skor-besar p{color:var(--ink-soft);font-size:14px;font-weight:600}
+
+  .rekap{border-top:2px dashed var(--garis);padding-top:16px;margin-top:6px}
+  .baris{
+    display:flex;align-items:center;gap:10px;padding:7px 0;
+    border-bottom:1px solid var(--garis);font-size:14px;
+  }
+  .baris:last-child{border-bottom:none}
+  .baris .nm{font-family:'Baloo 2',sans-serif;font-weight:700;width:80px;flex-shrink:0}
+  .baris .btg{flex:1;height:10px;background:var(--garis);border-radius:99px;overflow:hidden}
+  .baris .btg i{display:block;height:100%;background:var(--benar)}
+  .baris .btg i.kurang{background:var(--salah)}
+  .baris .nl{width:52px;text-align:right;font-weight:700;color:var(--ink-soft);flex-shrink:0}
+
+  .catatan{
+    background:var(--benar-bg);border:2px dashed var(--benar);border-radius:12px;
+    padding:12px 14px;font-size:14px;line-height:1.5;margin-top:14px;
+  }
+  .catatan.perlu{background:var(--salah-bg);border-color:var(--salah)}
+  .catatan b{font-family:'Baloo 2',sans-serif}
+
+  .sembunyi{display:none !important}
+
+  @keyframes goyang{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-7px)}
+    75%{transform:translateX(7px)}
+  }
+  @keyframes muncul{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .goyang{animation:goyang .3s ease}
+  .muncul{animation:muncul .25s ease}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="kepala">
+    <h1>Latihan <mark id="judulMode">Berhitung</mark></h1>
+    <p id="subJudul">Pilih jawaban yang benar</p>
+  </div>
+
+  <!-- ============ LAYAR PENGATURAN ============ -->
+  <section id="layarSetup">
+
+    <div class="kartu" style="margin-bottom:16px">
+      <span class="label">Jenis latihan</span>
+      <div class="segmen" id="segMode">
+        <button type="button" data-mode="kali" aria-pressed="true">Perkalian</button>
+        <button type="button" data-mode="emoji" aria-pressed="false">Tambah &amp; Kurang</button>
+      </div>
+    </div>
+
+    <!-- pengaturan khusus perkalian -->
+    <div id="setKali">
+      <div class="kartu" style="margin-bottom:16px">
+        <span class="label">Pilih kelompok jarimatika</span>
+        <div class="grup-list" id="daftarGrup"></div>
+      </div>
+    </div>
+
+    <!-- pengaturan khusus tambah &amp; kurang -->
+    <div id="setEmoji" class="sembunyi">
+      <div class="kartu" style="margin-bottom:16px">
+        <span class="label">Operasi</span>
+        <div class="grup-list" id="daftarOperasi"></div>
+      </div>
+
+      <div class="kartu" style="margin-bottom:16px">
+        <span class="label">Angka sampai</span>
+        <div class="segmen" id="segBatas">
+          <button type="button" data-n="5" aria-pressed="false">5</button>
+          <button type="button" data-n="10" aria-pressed="true">10</button>
+          <button type="button" data-n="20" aria-pressed="false">20</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kartu" style="margin-bottom:16px">
+      <span class="label">Jumlah pilihan jawaban</span>
+      <div class="segmen" id="segPilihan">
+        <button type="button" data-n="2" aria-pressed="false">2 pilihan</button>
+        <button type="button" data-n="3" aria-pressed="true">3 pilihan</button>
+      </div>
+    </div>
+
+    <div class="kartu" style="margin-bottom:16px">
+      <span class="label">Jumlah soal</span>
+      <div class="segmen" id="segSoal">
+        <button type="button" data-n="10" aria-pressed="true">10</button>
+        <button type="button" data-n="20" aria-pressed="false">20</button>
+        <button type="button" data-n="30" aria-pressed="false">30</button>
+      </div>
+    </div>
+
+    <button class="mulai" id="tblMulai">Mulai Latihan</button>
+  </section>
+
+  <!-- ============ LAYAR MAIN ============ -->
+  <section id="layarMain" class="sembunyi">
+    <div class="status" style="margin-bottom:10px">
+      <button class="keluar" id="tblKeluar">&larr; Keluar</button>
+      <span class="beruntun" id="teksBeruntun">Soal 1</span>
+    </div>
+    <div class="bar" style="margin-bottom:16px"><i id="barIsi"></i></div>
+
+    <div class="kartu soal" style="margin-bottom:16px">
+      <div id="areaSoal"></div>
+      <div class="tanya" id="teksTanya">berapa hasilnya?</div>
+    </div>
+
+    <div class="jawaban" id="kotakJawaban"></div>
+    <div class="kabar" id="teksKabar" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ============ LAYAR HASIL ============ -->
+  <section id="layarHasil" class="sembunyi">
+    <div class="kartu" style="margin-bottom:16px">
+      <div class="skor-besar">
+        <div class="angka" id="teksSkor">0 / 10</div>
+        <p id="teksPersen">0% benar</p>
+      </div>
+      <div class="rekap">
+        <span class="label" id="labelRekap">Rekap</span>
+        <div id="daftarRekap"></div>
+      </div>
+      <div id="kotakCatatan"></div>
+    </div>
+    <button class="mulai" id="tblUlang" style="margin-bottom:10px">Latihan Lagi</button>
+    <button class="mulai" id="tblGanti" style="background:var(--kartu)">Ganti Pengaturan</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  const KELOMPOK = [
+    { id:"k1", nama:"Kelompok 1", angka:[1,10], warna:"var(--k1)", ket:"Perkalian 1 dan 10" },
+    { id:"k2", nama:"Kelompok 2", angka:[2,3,4], warna:"var(--k2)", ket:"Perkalian 2, 3, dan 4" },
+    { id:"k3", nama:"Kelompok 3", angka:[5,9],   warna:"var(--k3)", ket:"Perkalian 5 dan 9" },
+    { id:"k4", nama:"Kelompok 4", angka:[6,7,8], warna:"var(--k4)", ket:"Perkalian 6, 7, dan 8" }
+  ];
+
+  const OPERASI = [
+    { id:"tambah", ikon:"+",        nama:"Pertambahan",    warna:"var(--k2)", ket:"Menjumlah dua kelompok benda" },
+    { id:"kurang", ikon:"\u2212",   nama:"Pengurangan",    warna:"var(--k1)", ket:"Mengambil sebagian benda" },
+    { id:"campur", ikon:"\u00B1",   nama:"Tambah & Kurang", warna:"var(--k3)", ket:"Keduanya, muncul bergantian" }
+  ];
+
+  const EMOJI = [
+    { e:"\uD83C\uDF4E", nama:"apel"   },
+    { e:"\uD83C\uDF6C", nama:"permen" },
+    { e:"\u2B50",       nama:"bintang"},
+    { e:"\uD83D\uDC1F", nama:"ikan"   },
+    { e:"\u26BD",       nama:"bola"   },
+    { e:"\uD83E\uDDC1", nama:"kue"    },
+    { e:"\uD83D\uDC31", nama:"kucing" },
+    { e:"\uD83C\uDF3B", nama:"bunga"  }
+  ];
+
+  const state = {
+    mode:"kali",            // "kali" | "emoji"
+    terpilih:new Set(),
+    operasi:"tambah",       // tambah | kurang | campur
+    batas:10,
+    jumlahPilihan:3,
+    jumlahSoal:10,
+    soalKe:0,
+    benar:0,
+    soalSekarang:null,
+    mengunci:false,
+    daftarSoal:[],
+    statistik:{}
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const acak = (n) => Math.floor(Math.random() * n);
+  const ambilAcak = (arr) => arr[acak(arr.length)];
+
+  function kocok(arr){
+    const a = arr.slice();
+    for(let i = a.length - 1; i > 0; i--){
+      const j = acak(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* ---------------- bunyi ---------------- */
+  let ctxAudio = null;
+  function bunyi(naik){
+    try{
+      if(!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctxAudio.createOscillator();
+      const g = ctxAudio.createGain();
+      o.connect(g); g.connect(ctxAudio.destination);
+      o.type = "sine";
+      o.frequency.setValueAtTime(naik ? 660 : 300, ctxAudio.currentTime);
+      o.frequency.exponentialRampToValueAtTime(naik ? 990 : 200, ctxAudio.currentTime + 0.14);
+      g.gain.setValueAtTime(0.14, ctxAudio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.22);
+      o.start(); o.stop(ctxAudio.currentTime + 0.22);
+    }catch(e){}
+  }
+
+  /* ---------------- setup: kelompok perkalian ---------------- */
+  function gambarKelompok(){
+    const wadah = $("daftarGrup");
+    wadah.innerHTML = "";
+    KELOMPOK.forEach(k => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "grup";
+      b.setAttribute("aria-pressed","false");
+      b.innerHTML =
+        '<span class="lencana" style="background:' + k.warna + '">' + k.angka.join("&middot;") + '</span>' +
+        '<span class="grup-teks"><strong>' + k.nama + '</strong><span>' + k.ket + '</span></span>';
+      b.addEventListener("click", () => {
+        if(state.terpilih.has(k.id)){
+          state.terpilih.delete(k.id);
+          b.setAttribute("aria-pressed","false");
+        }else{
+          state.terpilih.add(k.id);
+          b.setAttribute("aria-pressed","true");
+        }
+        perbaruiTombolMulai();
+      });
+      wadah.appendChild(b);
+    });
+  }
+
+  /* ---------------- setup: pilihan operasi ---------------- */
+  function gambarOperasi(){
+    const wadah = $("daftarOperasi");
+    wadah.innerHTML = "";
+    OPERASI.forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "grup";
+      b.setAttribute("aria-pressed", o.id === state.operasi ? "true" : "false");
+      b.innerHTML =
+        '<span class="lencana" style="background:' + o.warna + ';font-size:26px">' + o.ikon + '</span>' +
+        '<span class="grup-teks"><strong>' + o.nama + '</strong><span>' + o.ket + '</span></span>';
+      b.addEventListener("click", () => {
+        wadah.querySelectorAll(".grup").forEach(x => x.setAttribute("aria-pressed","false"));
+        b.setAttribute("aria-pressed","true");
+        state.operasi = o.id;
+      });
+      wadah.appendChild(b);
+    });
+  }
+
+  function pasangSegmen(idWadah, onPilih, kunci){
+    const wadah = $(idWadah);
+    wadah.querySelectorAll("button").forEach(b => {
+      b.addEventListener("click", () => {
+        wadah.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false"));
+        b.setAttribute("aria-pressed","true");
+        onPilih(kunci === "mode" ? b.dataset.mode : parseInt(b.dataset.n, 10));
+      });
+    });
+  }
+
+  function perbaruiTombolMulai(){
+    $("tblMulai").disabled = (state.mode === "kali" && state.terpilih.size === 0);
+  }
+
+  function gantiMode(m){
+    state.mode = m;
+    $("setKali").classList.toggle("sembunyi", m !== "kali");
+    $("setEmoji").classList.toggle("sembunyi", m !== "emoji");
+    $("judulMode").textContent = m === "kali" ? "Perkalian" : "Berhitung";
+    $("subJudul").textContent = m === "kali"
+      ? "Kelompok jarimatika \u00B7 pilih jawaban yang benar"
+      : "Hitung bendanya \u00B7 pilih jawaban yang benar";
+    perbaruiTombolMulai();
+  }
+
+  /* ---------------- pembuat soal ---------------- */
+  function angkaAktif(){
+    let hasil = [];
+    KELOMPOK.forEach(k => { if(state.terpilih.has(k.id)) hasil = hasil.concat(k.angka); });
+    return hasil;
+  }
+
+  function soalKali(){
+    const a = ambilAcak(angkaAktif());
+    const b = 1 + acak(10);
+    const hasil = a * b;
+    const kandidat = new Set([
+      a*(b+1), a*(b-1), (a+1)*b, (a-1)*b,
+      hasil+a, hasil-a, hasil+b, hasil-b,
+      hasil+1, hasil-1, hasil+10, a+b
+    ]);
+    return { jenis:"kali", a, b, hasil, kunciStat:a, kandidat:[...kandidat] };
+  }
+
+  function soalEmoji(){
+    let op = state.operasi;
+    if(op === "campur") op = Math.random() < 0.5 ? "tambah" : "kurang";
+    const maks = state.batas;
+    let a, b, hasil;
+
+    if(op === "tambah"){
+      hasil = 2 + acak(maks - 1);          // hasil 2..maks
+      a = 1 + acak(hasil - 1);             // a minimal 1
+      b = hasil - a;
+    }else{
+      a = 2 + acak(maks - 1);              // a 2..maks
+      b = 1 + acak(a - 1);                 // b < a, hasil tidak minus
+      hasil = a - b;
+    }
+
+    const kandidat = new Set([
+      hasil+1, hasil-1, hasil+2, hasil-2,
+      a, b, a+b, Math.abs(a-b)
+    ]);
+    return {
+      jenis:"emoji", op, a, b, hasil,
+      emoji: ambilAcak(EMOJI),
+      kunciStat:(op === "tambah" ? "Tambah" : "Kurang"),
+      kandidat:[...kandidat]
+    };
+  }
+
+  function siapkanOpsi(s){
+    const bersih = kocok(s.kandidat.filter(n => n !== s.hasil && n >= 0 && n <= 130));
+    const pengecoh = bersih.slice(0, state.jumlahPilihan - 1);
+    let tambah = 1;
+    while(pengecoh.length < state.jumlahPilihan - 1){
+      const n = s.hasil + tambah;
+      if(!pengecoh.includes(n) && n !== s.hasil) pengecoh.push(n);
+      tambah++;
+    }
+    return kocok(pengecoh.concat([s.hasil]));
+  }
+
+  /* ---------------- bank soal (pre-generate & shuffle) ---------------- */
+  function buatSemuaSoal(){
+    const bank = [];
+    if(state.mode === "kali"){
+      const pool = angkaAktif();
+      pool.forEach(a => {
+        for(let b = 1; b <= 10; b++){
+          const hasil = a * b;
+          bank.push({
+            jenis:"kali", a, b, hasil, kunciStat:a,
+            kandidat:[
+              a*(b+1), a*(b-1), (a+1)*b, (a-1)*b,
+              hasil+a, hasil-a, hasil+b, hasil-b,
+              hasil+1, hasil-1, hasil+10, a+b
+            ]
+          });
+        }
+      });
+    }else{
+      const maks = state.batas;
+      const ops = state.operasi === "campur" ? ["tambah","kurang"] : [state.operasi];
+      ops.forEach(op => {
+        if(op === "tambah"){
+          for(let h = 2; h <= maks; h++){
+            for(let a = 1; a < h; a++){
+              const b = h - a;
+              bank.push({
+                jenis:"emoji", op, a, b, hasil:h,
+                emoji:ambilAcak(EMOJI),
+                kunciStat:"Tambah",
+                kandidat:[h+1, h-1, h+2, h-2, a, b, a+b, Math.abs(a-b)]
+              });
+            }
+          }
+        }else{
+          for(let a = 2; a <= maks; a++){
+            for(let b = 1; b < a; b++){
+              const hasil = a - b;
+              bank.push({
+                jenis:"emoji", op, a, b, hasil,
+                emoji:ambilAcak(EMOJI),
+                kunciStat:"Kurang",
+                kandidat:[hasil+1, hasil-1, hasil+2, hasil-2, a, b, a+b, Math.abs(a-b)]
+              });
+            }
+          }
+        }
+      });
+    }
+    /* kocok, isi sampai cukup, potong sesuai jumlahSoal */
+    let daftar = [];
+    while(daftar.length < state.jumlahSoal){
+      const salinan = kocok(bank.map(s => {
+        const c = Object.assign({}, s);
+        c.kandidat = s.kandidat.slice();
+        if(c.jenis === "emoji") c.emoji = ambilAcak(EMOJI);
+        return c;
+      }));
+      daftar = daftar.concat(salinan);
+    }
+    return daftar.slice(0, state.jumlahSoal);
+  }
+
+  /* ---------------- gambar soal ---------------- */
+  function rombonganEmoji(ikon, jumlah, jumlahCoret){
+    let html = '<div class="kotak-emoji"><div class="rombong">';
+    for(let i = 0; i < jumlah; i++){
+      const coret = i >= (jumlah - jumlahCoret) ? ' class="hilang"' : '';
+      html += '<span' + coret + '>' + ikon + '</span>';
+    }
+    return html + '</div></div>';
+  }
+
+  function gambarSoal(s){
+    const area = $("areaSoal");
+    if(s.jenis === "kali"){
+      area.innerHTML = '<div class="angka">' + s.a + ' &times; ' + s.b + '</div>';
+      $("teksTanya").textContent = "berapa hasilnya?";
+    }else if(s.op === "tambah"){
+      area.innerHTML =
+        '<div class="papan">' +
+          rombonganEmoji(s.emoji.e, s.a, 0) +
+          '<span class="operator">+</span>' +
+          rombonganEmoji(s.emoji.e, s.b, 0) +
+        '</div>';
+      $("teksTanya").textContent = "ada berapa " + s.emoji.nama + " semuanya?";
+    }else{
+      area.innerHTML =
+        '<div class="papan">' +
+          rombonganEmoji(s.emoji.e, s.a, s.b) +
+        '</div>' +
+        '<div class="angka" style="font-size:26px;margin-top:10px">' + s.a + ' \u2212 ' + s.b + '</div>';
+      $("teksTanya").textContent = "sisa berapa " + s.emoji.nama + "?";
+    }
+    area.classList.remove("muncul");
+    void area.offsetWidth;
+    area.classList.add("muncul");
+  }
+
+  /* ---------------- alur ---------------- */
+  function mulai(){
+    state.soalKe = 0;
+    state.benar = 0;
+    state.statistik = {};
+    if(state.mode === "kali"){
+      angkaAktif().forEach(n => { state.statistik[n] = { benar:0, total:0, label:"Kali " + n }; });
+    }else{
+      state.statistik["Tambah"] = { benar:0, total:0, label:"Tambah" };
+      state.statistik["Kurang"] = { benar:0, total:0, label:"Kurang" };
+    }
+    state.daftarSoal = buatSemuaSoal();
+    tampilkan("layarMain");
+    soalBerikutnya();
+  }
+
+  function soalBerikutnya(){
+    if(state.soalKe >= state.jumlahSoal){ selesai(); return; }
+    state.soalKe++;
+    state.mengunci = false;
+
+    const s = state.daftarSoal[state.soalKe - 1];
+    s.opsi = siapkanOpsi(s);
+    state.soalSekarang = s;
+
+    $("teksBeruntun").textContent = "Soal " + state.soalKe + " dari " + state.jumlahSoal;
+    $("barIsi").style.width = ((state.soalKe - 1) / state.jumlahSoal * 100) + "%";
+    $("teksKabar").textContent = "";
+    $("teksKabar").className = "kabar";
+
+    gambarSoal(s);
+
+    const kotak = $("kotakJawaban");
+    kotak.innerHTML = "";
+    s.opsi.forEach(nilai => {
+      const t = document.createElement("button");
+      t.type = "button";
+      t.className = "opsi";
+      t.textContent = nilai;
+      t.addEventListener("click", () => jawab(t, nilai));
+      kotak.appendChild(t);
+    });
+  }
+
+  function jawab(tombol, nilai){
+    if(state.mengunci) return;
+    state.mengunci = true;
+
+    const s = state.soalSekarang;
+    const tepat = nilai === s.hasil;
+    const st = state.statistik[s.kunciStat];
+    if(st){ st.total++; if(tepat) st.benar++; }
+
+    document.querySelectorAll(".opsi").forEach(o => {
+      o.disabled = true;
+      if(parseInt(o.textContent, 10) === s.hasil) o.classList.add("benar");
+    });
+
+    const kabar = $("teksKabar");
+    if(tepat){
+      state.benar++;
+      kabar.textContent = ambilAcak(["Benar!","Tepat sekali!","Hebat!","Mantap!","Betul!","Pintar!"]);
+      kabar.className = "kabar ok";
+      bunyi(true);
+    }else{
+      tombol.classList.add("salah","goyang");
+      const tanda = s.jenis === "kali" ? "\u00D7" : (s.op === "tambah" ? "+" : "\u2212");
+      kabar.textContent = s.a + " " + tanda + " " + s.b + " = " + s.hasil;
+      kabar.className = "kabar no";
+      bunyi(false);
+    }
+
+    $("barIsi").style.width = (state.soalKe / state.jumlahSoal * 100) + "%";
+    setTimeout(soalBerikutnya, tepat ? 700 : 1600);
+  }
+
+  function selesai(){
+    const total = state.jumlahSoal;
+    const persen = Math.round(state.benar / total * 100);
+    $("teksSkor").textContent = state.benar + " / " + total;
+    $("teksPersen").textContent = persen + "% benar";
+    $("labelRekap").textContent = state.mode === "kali" ? "Rekap per angka" : "Rekap per operasi";
+
+    const wadah = $("daftarRekap");
+    wadah.innerHTML = "";
+    const lemah = [];
+
+    Object.keys(state.statistik).forEach(kunci => {
+      const d = state.statistik[kunci];
+      if(d.total === 0) return;
+      const p = Math.round(d.benar / d.total * 100);
+      if(p < 70) lemah.push(d.label.toLowerCase());
+
+      const baris = document.createElement("div");
+      baris.className = "baris";
+      baris.innerHTML =
+        '<span class="nm">' + d.label + '</span>' +
+        '<span class="btg"><i class="' + (p < 70 ? "kurang" : "") + '" style="width:' + p + '%"></i></span>' +
+        '<span class="nl">' + d.benar + '/' + d.total + '</span>';
+      wadah.appendChild(baris);
+    });
+
+    const kotak = $("kotakCatatan");
+    if(lemah.length){
+      kotak.innerHTML = '<div class="catatan perlu"><b>Perlu diulang:</b> ' +
+        lemah.join(", ") + '. Latih bagian ini lagi sebelum lanjut.</div>';
+    }else if(persen === 100){
+      kotak.innerHTML = '<div class="catatan"><b>Sempurna!</b> Semua benar. Naikkan jumlah soal atau coba yang lebih sulit.</div>';
+    }else{
+      kotak.innerHTML = '<div class="catatan"><b>Bagus!</b> Semua bagian sudah di atas 70%. Lanjut ke materi berikutnya.</div>';
+    }
+
+    tampilkan("layarHasil");
+  }
+
+  function tampilkan(id){
+    ["layarSetup","layarMain","layarHasil"].forEach(x => {
+      $(x).classList.toggle("sembunyi", x !== id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  /* ---------------- pasang ---------------- */
+  gambarKelompok();
+  gambarOperasi();
+  pasangSegmen("segMode",    gantiMode,                        "mode");
+  pasangSegmen("segBatas",   n  => state.batas = n);
+  pasangSegmen("segPilihan", n  => state.jumlahPilihan = n);
+  pasangSegmen("segSoal",    n  => state.jumlahSoal = n);
+
+  $("tblMulai").addEventListener("click", mulai);
+  $("tblUlang").addEventListener("click", mulai);
+  $("tblKeluar").addEventListener("click", () => tampilkan("layarSetup"));
+  $("tblGanti").addEventListener("click", () => tampilkan("layarSetup"));
+
+  gantiMode("kali");
+})();
+</script>
+</body>
+</html>
