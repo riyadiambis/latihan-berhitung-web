@@ -8,7 +8,7 @@ Aplikasi web latihan berhitung untuk anak SD dan TK. Dibuat untuk dipakai langsu
 
 ## Latar Belakang
 
-Saya mengajar les privat matematika untuk siswa TK sampai SD kelas 5, termasuk metode jarimatika. Masalah yang saya temui: siswa perlu latihan berulang, tetapi menyusun soal manual setiap pertemuan memakan waktu, dan saya tidak punya catatan terstruktur tentang bagian mana yang masih lemah pada tiap anak.
+Selain mengajar SMA dan SMP saya juga mengajar les untuk TK dan SD, yang mana dalam materi saya suka mengajarkan metode jarimatika. Masalah yang saya temui adalah siswa perlu latihan berulang, tetapi menyusun soal manual setiap pertemuan memakan waktu, dan saya tidak punya catatan terstruktur tentang bagian mana yang masih lemah pada tiap anak.
 
 Aplikasi ini menjawab keduanya. Soal dibuat otomatis dan acak, lalu setiap sesi menghasilkan rekap yang menunjukkan angka atau operasi mana yang perlu diulang di pertemuan berikutnya.
 
