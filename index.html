@@ -362,18 +362,58 @@
 
   /* ---------------- bunyi ---------------- */
   let ctxAudio = null;
-  function bunyi(naik){
+  function initAudio(){
+    if(!ctxAudio){
+      try{ ctxAudio = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+    }
+    if(ctxAudio && ctxAudio.state === "suspended") ctxAudio.resume();
+    return ctxAudio;
+  }
+
+  function bunyiKlik(){
+    const ctx = initAudio(); if(!ctx) return;
     try{
-      if(!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
-      const o = ctxAudio.createOscillator();
-      const g = ctxAudio.createGain();
-      o.connect(g); g.connect(ctxAudio.destination);
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
       o.type = "sine";
-      o.frequency.setValueAtTime(naik ? 660 : 300, ctxAudio.currentTime);
-      o.frequency.exponentialRampToValueAtTime(naik ? 990 : 200, ctxAudio.currentTime + 0.14);
-      g.gain.setValueAtTime(0.14, ctxAudio.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.22);
-      o.start(); o.stop(ctxAudio.currentTime + 0.22);
+      o.frequency.setValueAtTime(1400, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(1000, ctx.currentTime + 0.04);
+      g.gain.setValueAtTime(0.07, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+      o.start(); o.stop(ctx.currentTime + 0.06);
+    }catch(e){}
+  }
+
+  function bunyi(naik){
+    const ctx = initAudio(); if(!ctx) return;
+    try{
+      if(naik){
+        /* chime dua nada naik */
+        [0, 0.12].forEach(function(delay, i){
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.connect(g); g.connect(ctx.destination);
+          o.type = "sine";
+          o.frequency.setValueAtTime(i === 0 ? 660 : 880, ctx.currentTime + delay);
+          g.gain.setValueAtTime(0, ctx.currentTime + delay);
+          g.gain.linearRampToValueAtTime(0.18, ctx.currentTime + delay + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.25);
+          o.start(ctx.currentTime + delay);
+          o.stop(ctx.currentTime + delay + 0.25);
+        });
+      }else{
+        /* buzz turun */
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.type = "sawtooth";
+        o.frequency.setValueAtTime(330, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.3);
+        g.gain.setValueAtTime(0.09, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        o.start(); o.stop(ctx.currentTime + 0.35);
+      }
     }catch(e){}
   }
 
@@ -742,6 +782,12 @@
   $("tblUlang").addEventListener("click", mulai);
   $("tblKeluar").addEventListener("click", () => tampilkan("layarSetup"));
   $("tblGanti").addEventListener("click", () => tampilkan("layarSetup"));
+
+  /* bunyi klik untuk semua tombol kecuali opsi jawaban */
+  document.querySelector(".app").addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(btn && !btn.classList.contains("opsi")) bunyiKlik();
+  }, true);
 
   gantiMode("kali");
 })();
