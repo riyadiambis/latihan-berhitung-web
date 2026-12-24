@@ -9,10 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FFFDF4;
-    --grid:#D9E6F2;
-    --ink:#1B3A5C;
-    --ink-soft:#5B7793;
+    --paper:#F4F7FE;
+    --ink:#0B1F5C;
+    --ink-soft:#4A5A88;
     --benar:#1F9254;
     --benar-bg:#E4F6EA;
     --salah:#D9482F;
@@ -23,7 +22,7 @@
     --k3:#8B5FBF;
     --k4:#2FA88B;
     --kartu:#FFFFFF;
-    --garis:#C8D8E8;
+    --garis:#C9D6EF;
   }
 
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -32,10 +31,6 @@
     font-family:'Nunito',system-ui,sans-serif;
     color:var(--ink);
     background-color:var(--paper);
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size:26px 26px;
     min-height:100vh;
     display:flex;
     justify-content:center;
@@ -538,7 +533,7 @@
   }
 
   function siapkanOpsi(s){
-    const bersih = kocok(s.kandidat.filter(n => n !== s.hasil && n >= 0 && n <= 130));
+    const bersih = kocok([...new Set(s.kandidat)].filter(n => n !== s.hasil && n >= 0 && n <= 130));
     const pengecoh = bersih.slice(0, state.jumlahPilihan - 1);
     let tambah = 1;
     while(pengecoh.length < state.jumlahPilihan - 1){
