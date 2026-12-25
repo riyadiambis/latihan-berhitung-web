@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <script src="ofi-game.js?v=2" data-game="g1"></script>
+  <link rel="stylesheet" href="huruf.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Latihan Berhitung</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#F4F7FE;
@@ -48,9 +47,9 @@
 
   .kartu{
     background:var(--kartu);
-    border:2px solid var(--ink);
+    border:2px solid #DCE5FA;
     border-radius:16px;
-    box-shadow:4px 4px 0 var(--garis);
+    box-shadow:0 6px 18px rgba(11,31,92,.10);
     padding:20px 18px;
   }
 
@@ -64,14 +63,14 @@
 
   .grup{
     display:flex;align-items:center;gap:14px;width:100%;
-    background:var(--kartu);border:2px solid var(--ink);border-radius:14px;
+    background:var(--kartu);border:2px solid #DCE5FA;border-radius:14px;
     padding:13px 14px;cursor:pointer;text-align:left;
-    box-shadow:3px 3px 0 var(--garis);
+    box-shadow:0 6px 18px rgba(11,31,92,.10);
     transition:transform .12s ease, box-shadow .12s ease;
     font-family:inherit;color:inherit;
   }
-  .grup:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--garis)}
-  .grup:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--garis)}
+  .grup:hover{transform:translate(-1px,-1px);box-shadow:0 6px 18px rgba(11,31,92,.10)}
+  .grup:active{transform:translate(2px,2px);box-shadow:0 6px 18px rgba(11,31,92,.10)}
   .grup[aria-pressed="true"]{background:var(--benar-bg);border-color:var(--benar);box-shadow:3px 3px 0 var(--benar)}
   .grup:focus-visible{outline:3px solid var(--k2);outline-offset:2px}
 
@@ -85,22 +84,22 @@
 
   .segmen{display:flex;gap:8px;flex-wrap:wrap}
   .segmen button{
-    flex:1;min-width:74px;padding:11px 6px;border:2px solid var(--ink);border-radius:12px;
+    flex:1;min-width:74px;padding:11px 6px;border:2px solid #DCE5FA;border-radius:12px;
     background:var(--kartu);font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;
-    color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--garis);
+    color:var(--ink);cursor:pointer;box-shadow:0 6px 18px rgba(11,31,92,.10);
     transition:transform .12s ease, box-shadow .12s ease;
   }
-  .segmen button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--garis)}
-  .segmen button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--garis)}
+  .segmen button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:0 6px 18px rgba(11,31,92,.10)}
+  .segmen button:active{transform:translate(2px,2px);box-shadow:0 6px 18px rgba(11,31,92,.10)}
   .segmen button:focus-visible{outline:3px solid var(--k2);outline-offset:2px}
 
   .mulai{
-    width:100%;padding:17px;border:2px solid var(--ink);border-radius:15px;
+    width:100%;padding:17px;border:2px solid #DCE5FA;border-radius:15px;
     background:var(--stabilo);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;
-    color:var(--ink);cursor:pointer;box-shadow:5px 5px 0 var(--ink);
+    color:var(--ink);cursor:pointer;box-shadow:0 6px 18px rgba(11,31,92,.10);
     transition:transform .12s ease, box-shadow .12s ease;
   }
-  .mulai:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+  .mulai:active{transform:translate(4px,4px);box-shadow:0 6px 18px rgba(11,31,92,.10)}
   .mulai:disabled{opacity:.45;cursor:not-allowed}
   .mulai:focus-visible{outline:3px solid var(--k2);outline-offset:3px}
 
@@ -138,12 +137,12 @@
 
   .jawaban{display:flex;flex-direction:column;gap:12px;margin-top:4px}
   .opsi{
-    padding:20px;border:2px solid var(--ink);border-radius:15px;background:var(--kartu);
+    padding:20px;border:2px solid #DCE5FA;border-radius:15px;background:var(--kartu);
     font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;color:var(--ink);
-    cursor:pointer;box-shadow:4px 4px 0 var(--garis);
+    cursor:pointer;box-shadow:0 6px 18px rgba(11,31,92,.10);
     transition:transform .1s ease, box-shadow .1s ease, background .15s ease, border-color .15s ease;
   }
-  .opsi:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--garis)}
+  .opsi:active{transform:translate(3px,3px);box-shadow:0 6px 18px rgba(11,31,92,.10)}
   .opsi:focus-visible{outline:3px solid var(--k2);outline-offset:2px}
   .opsi.benar{background:var(--benar-bg);border-color:var(--benar);color:var(--benar);box-shadow:4px 4px 0 var(--benar)}
   .opsi.salah{background:var(--salah-bg);border-color:var(--salah);color:var(--salah);box-shadow:4px 4px 0 var(--salah)}
@@ -645,6 +644,7 @@
 
   /* ---------------- alur ---------------- */
   function mulai(){
+    if (window.OFI) OFI.mulai();
     state.soalKe = 0;
     state.benar = 0;
     state.statistik = {};
@@ -721,6 +721,7 @@
 
   function selesai(){
     const total = state.jumlahSoal;
+    if (window.OFI) OFI.selesai(state.benar, total);
     const persen = Math.round(state.benar / total * 100);
     $("teksSkor").textContent = state.benar + " / " + total;
     $("teksPersen").textContent = persen + "% benar";
