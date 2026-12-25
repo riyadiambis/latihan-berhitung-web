@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <script src="ofi-game.js?v=2" data-game="g1"></script>
+  <script src="ofi-game.js?v=3" data-game="g1" data-judul="Latihan Berhitung" data-ket="Soalnya mengikuti kelasmu." data-kelas="1,2,3,4,5,6,7,8,9" data-mulai="#tblMulai" data-gambar="sampul.webp" data-atur="Atur sendiri: jarimatika, tambah, kurang"></script>
   <link rel="stylesheet" href="huruf.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -165,7 +165,7 @@
     border-bottom:1px solid var(--garis);font-size:14px;
   }
   .baris:last-child{border-bottom:none}
-  .baris .nm{font-family:'Baloo 2',sans-serif;font-weight:700;width:80px;flex-shrink:0}
+  .baris .nm{font-family:'Baloo 2',sans-serif;font-weight:700;width:112px;flex-shrink:0}
   .baris .btg{flex:1;height:10px;background:var(--garis);border-radius:99px;overflow:hidden}
   .baris .btg i{display:block;height:100%;background:var(--benar)}
   .baris .btg i.kurang{background:var(--salah)}
@@ -192,6 +192,51 @@
   .goyang{animation:goyang .3s ease}
   .muncul{animation:muncul .25s ease}
 
+
+  /* Tampilan balok warna, senada dengan sampulnya */
+  body{background:#BFE0FA;position:relative}
+  body::before{content:"";position:fixed;inset:-24px;z-index:-1;background:linear-gradient(rgba(232,244,255,.55),rgba(232,244,255,.55)),url(sampul.webp) center/cover;filter:blur(12px)}
+  .kepala h1{font-size:30px}
+  .kartu{border:0;border-radius:22px;box-shadow:0 8px 24px rgba(11,31,92,.14)}
+  .label{text-transform:none;letter-spacing:0;font-size:17px;color:var(--ink)}
+  .grup,.segmen button{box-shadow:0 3px 0 #DCE5FA}
+  .segmen button[aria-pressed="true"]{background:#2456D6;border-color:#2456D6;color:#fff;box-shadow:0 3px 0 #163A9C}
+  .mulai{border:0;background:#FF8A1E;color:#fff;font-size:24px;border-radius:20px;box-shadow:0 6px 0 #C25A00}
+  .mulai:active{transform:translateY(5px);box-shadow:0 1px 0 #C25A00}
+  #tblGanti{color:var(--ink);box-shadow:0 6px 0 #C9D6EF}
+  .status .keluar{min-height:44px;padding:0 16px;background:#fff;border-radius:14px;color:var(--ink);box-shadow:0 3px 0 #C9D6EF}
+  .beruntun{padding:8px 14px;border-radius:14px;background:#fff;box-shadow:0 3px 0 #C9D6EF}
+  .jejak{display:flex;gap:4px}
+  .jejak i{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.75)}
+  .jejak i.kini{background:#2456D6}.jejak i.ok{background:#35B56A}.jejak i.no{background:#F2A03D}
+  .soal{min-height:168px;display:grid;align-content:center;padding:22px 18px}
+  .soal .angka{font-size:64px}
+  .soal .angka.panjang{font-size:clamp(25px,7vw,34px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
+  .soal .tanya{font-size:16px}
+  .jawaban{display:grid;grid-template-columns:repeat(var(--kolom,3),minmax(0,1fr));gap:14px}
+  .opsi{position:relative;min-height:92px;padding:10px 8px;border:0;border-radius:20px;font-size:36px;color:#0B1F5C;box-shadow:0 8px 0 var(--sisi),inset 0 5px 0 rgba(255,255,255,.45);background:var(--muka)}
+  .opsi.panjang{font-size:24px}
+  .opsi:nth-child(1){--muka:#FFC93C;--sisi:#D9921A}.opsi:nth-child(2){--muka:#F791B1;--sisi:#C94F78}.opsi:nth-child(3){--muka:#6FB0F8;--sisi:#2F6FC4}.opsi:nth-child(4){--muka:#6FCB91;--sisi:#2E8A55}
+  .opsi:active{transform:translateY(6px);box-shadow:0 2px 0 var(--sisi)}
+  .opsi:disabled{opacity:.45}
+  .opsi.benar,.opsi.salah{opacity:1}
+  .opsi.benar{--muka:#35B56A;--sisi:#1B7A43;background:var(--muka);color:#fff;box-shadow:0 8px 0 var(--sisi);animation:lompat .45s ease}
+  .opsi.salah{--muka:#E5553B;--sisi:#A93420;background:var(--muka);color:#fff;box-shadow:0 8px 0 var(--sisi)}
+  .kabar{min-height:0;font-size:22px}
+  .kabar:not(:empty){margin-top:22px!important;padding:14px 16px;border-radius:18px;background:#fff}
+  .kabar small{display:block;margin-top:2px;font:600 16px/1.45 'Nunito',sans-serif;color:var(--ink-soft)}
+  .kabar button{margin-top:12px;font-size:20px;padding:12px}
+  .piala{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-bottom:6px}
+  .piala svg{width:58px;height:58px}.piala svg:nth-child(2){width:78px;height:78px}
+  .piala path{fill:#DCE5FA;stroke:#C0CDEA;stroke-width:1.2}.piala .isi path{fill:#FFC93C;stroke:#E09B12}
+  .piala .isi{animation:lompat .5s ease backwards}.piala .isi:nth-child(2){animation-delay:.18s}.piala .isi:nth-child(3){animation-delay:.36s}
+  @keyframes lompat{0%{transform:scale(.7)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @media(min-width:760px){.app{max-width:620px}}
+  @media(max-height:520px) and (min-width:640px){
+    .app{max-width:820px}#layarMain{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}#layarMain.sembunyi{display:none}
+    #layarMain .status,#layarMain .jejak{grid-column:1/-1;margin:0!important}#layarMain .soal{grid-row:3/5;margin:0!important}.jawaban{--kolom:2!important}.main-aktif .kepala{display:none}.opsi{min-height:74px}
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important}
   }
@@ -211,6 +256,7 @@
     <div class="kartu" style="margin-bottom:16px">
       <span class="label">Jenis latihan</span>
       <div class="segmen" id="segMode">
+        <button type="button" data-mode="kelas" aria-pressed="false" id="tblModeKelas" class="sembunyi">Sesuai kelas</button>
         <button type="button" data-mode="kali" aria-pressed="true">Perkalian</button>
         <button type="button" data-mode="emoji" aria-pressed="false">Tambah &amp; Kurang</button>
       </div>
@@ -241,7 +287,7 @@
       </div>
     </div>
 
-    <div class="kartu" style="margin-bottom:16px">
+    <div class="kartu" style="margin-bottom:16px" id="setPilihan">
       <span class="label">Jumlah pilihan jawaban</span>
       <div class="segmen" id="segPilihan">
         <button type="button" data-n="2" aria-pressed="false">2 pilihan</button>
@@ -267,7 +313,7 @@
       <button class="keluar" id="tblKeluar">&larr; Keluar</button>
       <span class="beruntun" id="teksBeruntun">Soal 1</span>
     </div>
-    <div class="bar" style="margin-bottom:16px"><i id="barIsi"></i></div>
+    <div class="jejak" id="jejak" style="margin-bottom:16px" aria-hidden="true"></div>
 
     <div class="kartu soal" style="margin-bottom:16px">
       <div id="areaSoal"></div>
@@ -282,6 +328,7 @@
   <section id="layarHasil" class="sembunyi">
     <div class="kartu" style="margin-bottom:16px">
       <div class="skor-besar">
+        <div class="piala" id="piala" aria-hidden="true"></div>
         <div class="angka" id="teksSkor">0 / 10</div>
         <p id="teksPersen">0% benar</p>
       </div>
@@ -327,7 +374,7 @@
   ];
 
   const state = {
-    mode:"kali",            // "kali" | "emoji"
+    mode:"kali",            // "kelas" | "kali" | "emoji"
     terpilih:new Set(),
     operasi:"tambah",       // tambah | kurang | campur
     batas:10,
@@ -477,10 +524,11 @@
     state.mode = m;
     $("setKali").classList.toggle("sembunyi", m !== "kali");
     $("setEmoji").classList.toggle("sembunyi", m !== "emoji");
+    $("setPilihan").classList.toggle("sembunyi", m === "kelas");
     $("judulMode").textContent = m === "kali" ? "Perkalian" : "Berhitung";
-    $("subJudul").textContent = m === "kali"
-      ? "Kelompok jarimatika \u00B7 pilih jawaban yang benar"
-      : "Hitung bendanya \u00B7 pilih jawaban yang benar";
+    $("subJudul").textContent = m === "kelas" ? "Soal kelas " + OFI.kelas : m === "kali"
+      ? "Pilih kelompok jarimatika, lalu jawab"
+      : "Hitung bendanya, lalu jawab";
     perbaruiTombolMulai();
   }
 
@@ -544,7 +592,15 @@
   }
 
   /* ---------------- bank soal (pre-generate & shuffle) ---------------- */
+  /* soal dari bank Ofilabs, topiknya bergantian sesuai kelas */
+  function soalKelas(){
+    const n = state.jumlahSoal, topik = OFI.T[OFI.kelas].length, tiap = Math.floor(n / topik);
+    const bagian = Array.from({ length:topik }, (_, i) => tiap + (i < n % topik ? 1 : 0));
+    return OFI.buatSoal(OFI.kelas, bagian, OFI.kelas < 3 ? 3 : 4).soal.map(s => ({ jenis:"kelas", teks:s.q, hasil:s.a, opsi:s.pilihan, petunjuk:s.h, kunciStat:s.topik }));
+  }
+
   function buatSemuaSoal(){
+    if(state.mode === "kelas") return soalKelas();
     const bank = [];
     if(state.mode === "kali"){
       const pool = angkaAktif();
@@ -618,7 +674,13 @@
 
   function gambarSoal(s){
     const area = $("areaSoal");
-    if(s.jenis === "kali"){
+    if(s.jenis === "kelas"){
+      area.innerHTML = '<div class="angka"></div>';
+      const el = area.firstChild;
+      el.innerHTML = s.teks.replace(/[&<>]/g, c => "&#" + c.charCodeAt(0) + ";").replace(/\^(-?\d+)/g, "<sup>$1</sup>").replace(/ x (?=[\d.\u2610(])/g, " \u00D7 ").replace(/(\d) - /g, "$1 \u2212 ");
+      if(s.teks.length > 14) el.classList.add("panjang");
+      $("teksTanya").textContent = s.teks.includes(s.kunciStat) ? "" : s.kunciStat;
+    }else if(s.jenis === "kali"){
       area.innerHTML = '<div class="angka">' + s.a + ' &times; ' + s.b + '</div>';
       $("teksTanya").textContent = "berapa hasilnya?";
     }else if(s.op === "tambah"){
@@ -655,6 +717,12 @@
       state.statistik["Kurang"] = { benar:0, total:0, label:"Kurang" };
     }
     state.daftarSoal = buatSemuaSoal();
+    if(state.mode === "kelas"){
+      state.statistik = {};
+      state.daftarSoal.forEach(s => { state.statistik[s.kunciStat] = { benar:0, total:0, label:s.kunciStat }; });
+    }
+    $("jejak").innerHTML = "<i></i>".repeat(state.jumlahSoal);
+    document.body.classList.add("main-aktif");
     tampilkan("layarMain");
     soalBerikutnya();
   }
@@ -665,11 +733,11 @@
     state.mengunci = false;
 
     const s = state.daftarSoal[state.soalKe - 1];
-    s.opsi = siapkanOpsi(s);
+    if(s.jenis !== "kelas") s.opsi = siapkanOpsi(s);
     state.soalSekarang = s;
 
     $("teksBeruntun").textContent = "Soal " + state.soalKe + " dari " + state.jumlahSoal;
-    $("barIsi").style.width = ((state.soalKe - 1) / state.jumlahSoal * 100) + "%";
+    $("jejak").children[state.soalKe - 1].className = "kini";
     $("teksKabar").textContent = "";
     $("teksKabar").className = "kabar";
 
@@ -677,11 +745,14 @@
 
     const kotak = $("kotakJawaban");
     kotak.innerHTML = "";
+    kotak.style.setProperty("--kolom", s.opsi.length === 4 ? 2 : s.opsi.length);
     s.opsi.forEach(nilai => {
       const t = document.createElement("button");
       t.type = "button";
       t.className = "opsi";
-      t.textContent = nilai;
+      t.dataset.nilai = nilai;
+      t.innerHTML = String(nilai).replace(/[&<>]/g, "").replace(/\^(-?\d+)/g, "<sup>$1</sup>");
+      if(String(nilai).length > 6) t.classList.add("panjang");
       t.addEventListener("click", () => jawab(t, nilai));
       kotak.appendChild(t);
     });
@@ -698,7 +769,7 @@
 
     document.querySelectorAll(".opsi").forEach(o => {
       o.disabled = true;
-      if(parseInt(o.textContent, 10) === s.hasil) o.classList.add("benar");
+      if(o.dataset.nilai === String(s.hasil)) o.classList.add("benar");
     });
 
     const kabar = $("teksKabar");
@@ -710,13 +781,23 @@
     }else{
       tombol.classList.add("salah","goyang");
       const tanda = s.jenis === "kali" ? "\u00D7" : (s.op === "tambah" ? "+" : "\u2212");
-      kabar.textContent = s.a + " " + tanda + " " + s.b + " = " + s.hasil;
+      kabar.textContent = s.jenis === "kelas" ? "Belum tepat" : s.a + " " + tanda + " " + s.b + " = " + s.hasil;
+      if(s.petunjuk){
+        const k = document.createElement("small");
+        k.textContent = s.petunjuk;
+        const l = document.createElement("button");
+        l.type = "button"; l.className = "mulai"; l.textContent = "Lanjut";
+        l.addEventListener("click", soalBerikutnya);
+        kabar.append(k, l);
+        l.focus({ preventScroll:true });
+        kabar.scrollIntoView({ block:"end", behavior:"smooth" });
+      }
       kabar.className = "kabar no";
       bunyi(false);
     }
 
-    $("barIsi").style.width = (state.soalKe / state.jumlahSoal * 100) + "%";
-    setTimeout(soalBerikutnya, tepat ? 700 : 1600);
+    $("jejak").children[state.soalKe - 1].className = tepat ? "ok" : "no";
+    if(tepat || !s.petunjuk){ const ke = state.soalKe; setTimeout(() => { if(state.soalKe === ke && !$("layarMain").classList.contains("sembunyi")) soalBerikutnya(); }, tepat ? 800 : 1600); }
   }
 
   function selesai(){
@@ -725,7 +806,9 @@
     const persen = Math.round(state.benar / total * 100);
     $("teksSkor").textContent = state.benar + " / " + total;
     $("teksPersen").textContent = persen + "% benar";
-    $("labelRekap").textContent = state.mode === "kali" ? "Rekap per angka" : "Rekap per operasi";
+    const bintang = persen >= 90 ? 3 : persen >= 70 ? 2 : persen >= 40 ? 1 : 0;
+    $("piala").innerHTML = [0,1,2].map(i => '<svg viewBox="0 0 24 24"' + (i < bintang ? ' class="isi"' : "") + '><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.9z"/></svg>').join("");
+    $("labelRekap").textContent = state.mode === "kali" ? "Hasil tiap angka" : state.mode === "kelas" ? "Hasil tiap topik" : "Hasil tiap operasi";
 
     const wadah = $("daftarRekap");
     wadah.innerHTML = "";
@@ -735,7 +818,7 @@
       const d = state.statistik[kunci];
       if(d.total === 0) return;
       const p = Math.round(d.benar / d.total * 100);
-      if(p < 70) lemah.push(d.label.toLowerCase());
+      if(p < 70) lemah.push(state.mode === "kelas" ? d.label : d.label.toLowerCase());
 
       const baris = document.createElement("div");
       baris.className = "baris";
@@ -760,6 +843,7 @@
   }
 
   function tampilkan(id){
+    if(id !== "layarMain") document.body.classList.remove("main-aktif");
     ["layarSetup","layarMain","layarHasil"].forEach(x => {
       $(x).classList.toggle("sembunyi", x !== id);
     });
@@ -785,7 +869,12 @@
     if(btn && !btn.classList.contains("opsi")) bunyiKlik();
   }, true);
 
-  gantiMode("kali");
+  if(window.OFI && OFI.bank){
+    const b = $("tblModeKelas");
+    b.textContent = "Kelas " + OFI.kelas;
+    b.classList.remove("sembunyi");
+    b.click();
+  }else gantiMode("kali");
 })();
 </script>
 </body>
